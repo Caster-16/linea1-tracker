@@ -67,19 +67,30 @@ export default function LoveAssistant({ now, nowMinutes }) {
     }
   };
 
-  const sendNotification = (title, body) => {
+    const sendNotification = async (title, body) => {
     setLastMessage(body);
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     playAlertSound();
 
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
       try {
+        if ("serviceWorker" in navigator) {
+          const registration = await navigator.serviceWorker.ready;
+          await registration.showNotification(title, {
+            body,
+            vibrate: [200, 100, 200],
+            tag: "ultimo-tren-linea1",
+            renotify: true,
+          });
+          return;
+        }
         new Notification(title, { body });
       } catch {
-        // En Android Chrome sin Service Worker, el aviso igual se ve en pantalla con sonido/vibración
+        // Si el navegador bloquea la notificación nativa, queda el aviso en pantalla + sonido
       }
     }
   };
+
 
 
   // 1. Disparador automático a las 22:30
