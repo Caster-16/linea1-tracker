@@ -69,16 +69,16 @@ function App() {
     <div className="metro-app">
       <nav className="top-navbar">
         <div className="brand-group">
-          <span className="metro-logo">❤️</span>
+          {/*<span className="metro-logo">❤️</span>
           <div className="brand-text">
             <strong>Metro</strong>
             <span>de Lima</span>
-          </div>
+          </div>*/}
           <span className="nav-divider" />
-          <span className="line-name">Línea 1</span>
+          <span className="line-name"> Trenes de Línea 1</span>
         </div>
         <div className="live-indicator">
-          <span className="live-dot" />
+          {/*<span className="live-dot" />*/}
           <span>Para Angela ❤️</span>
         </div>
       </nav>
@@ -225,7 +225,7 @@ function App() {
         {/* Leyenda simplificada: solo Tren en servicio y Último tren */}
         <footer className="bottom-bar">
           <div className="legend-box">
-            <strong>Leyenda:</strong>
+            <strong>Para que te guies:</strong>
             <span className="legend-pill">
               <i className="swatch regular" /> Tren en servicio
             </span>
@@ -233,11 +233,12 @@ function App() {
               <i className="swatch ultimo" /> Último tren
             </span>
           </div>
-
+          {/*
           <div className="info-box">
             <span className="info-icon">i</span>
             <span>La información se actualiza automáticamente cada segundo</span>
           </div>
+          */} 
         </footer>
       </div>
     </div>
