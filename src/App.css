@@ -444,3 +444,90 @@ body {
     min-width: unset;
   }
 }
+
+/* Asistente de seguimiento y notificaciones */
+.assistant-wrapper {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.assistant-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.assistant-card {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid var(--blue-main);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assistant-card.tracking {
+  border-color: var(--red-main);
+  background: #fff5f5;
+}
+
+.assistant-card.boarded {
+  border-color: var(--green-main);
+  background: #f0fdf4;
+}
+
+.assistant-question {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.assistant-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.direction-selector {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.assistant-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-soft {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--blue-main); color: #fff; }
+.btn-success { background: var(--green-main); color: #fff; }
+.btn-secondary { background: #e2e8f0; color: var(--text-dark); }
+.btn-soft {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  color: var(--text-dark);
+  font-size: 0.8rem;
+}

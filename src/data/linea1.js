@@ -156,3 +156,31 @@ export function getRailSystemState(nowMinutes) {
     isLastTrainActiveToBayovar,
   };
 }
+
+// Devuelve el nombre de la estación más cercana donde se encuentra el último tren
+export function getLastTrainLocation(nowMinutes, direction = "bayovar") {
+  const lastDep = DEPARTURE_MINUTES[DEPARTURE_MINUTES.length - 1]; // 22:00:00
+  const elapsed = nowMinutes - lastDep;
+
+  if (elapsed < 0) return "Estación terminal (aún no sale)";
+  if (elapsed > TOTAL_TRIP_MINUTES) return "Fin de recorrido (ya llegó a terminal)";
+
+  const posPercent =
+    direction === "ves"
+      ? (elapsed / TOTAL_TRIP_MINUTES) * 100
+      : ((TOTAL_TRIP_MINUTES - elapsed) / TOTAL_TRIP_MINUTES) * 100;
+
+  // Buscar la estación más cercana a posPercent
+  let closest = STATIONS[0];
+  let minDiff = Math.abs(STATIONS[0].positionPercent - posPercent);
+
+  for (const st of STATIONS) {
+    const diff = Math.abs(st.positionPercent - posPercent);
+    if (diff < minDiff) {
+      minDiff = diff;
+      closest = st;
+    }
+  }
+
+  return closest.name;
+}

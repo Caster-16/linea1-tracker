@@ -1,3 +1,4 @@
+import LoveAssistant from "./components/LoveAssistant";
 import { useState, useEffect } from "react";
 import { STATIONS, CURRENT_STATION, getRailSystemState } from "./data/linea1";
 import "./App.css";
@@ -68,7 +69,7 @@ function App() {
     <div className="metro-app">
       <nav className="top-navbar">
         <div className="brand-group">
-          <span className="metro-logo">M</span>
+          <span className="metro-logo">❤️</span>
           <div className="brand-text">
             <strong>Metro</strong>
             <span>de Lima</span>
@@ -78,7 +79,7 @@ function App() {
         </div>
         <div className="live-indicator">
           <span className="live-dot" />
-          <span>Para mi bebe Angela</span>
+          <span>Para Angela ❤️</span>
         </div>
       </nav>
 
@@ -92,6 +93,7 @@ function App() {
           <span className="clock-icon">🕒</span>
           <span>{formattedTime}</span>
         </div>
+        <LoveAssistant now={now} nowMinutes={nowMinutes} />
 
         {/* Contadores alineados: Bayóvar (izquierda) y Villa El Salvador (derecha) */}
         <section className="counters-grid">
