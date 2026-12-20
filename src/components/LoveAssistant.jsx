@@ -22,18 +22,65 @@ export default function LoveAssistant({ now, nowMinutes }) {
     nowMinutesRef.current = nowMinutes;
   }, [nowMinutes]);
 
+    const [statusMsg, setStatusMsg] = useState("");
+
+  // Sonido suave de aviso (funciona en celular tras tocar un botón)
+  const playAlertSound = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    } catch {
+      // Ignorar si el navegador bloquea audio
+    }
+  };
+
   const requestNotificationPermission = async () => {
-    if (typeof Notification === "undefined") return;
-    const result = await Notification.requestPermission();
-    setNotifPermission(result);
+    // 1. Activar vibración y sonido de prueba para confirmar que respondió
+    if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+    playAlertSound();
+
+    // 2. Si el navegador móvil no soporta Notification (ej. iPhone en Safari normal)
+    if (typeof Notification === "undefined") {
+      setNotifPermission("granted"); // Oculta el botón y usa alerta en pantalla + sonido
+      setStatusMsg("🔔 Avisos con sonido y vibración activados en esta pantalla.");
+      return;
+    }
+
+    try {
+      const result = await Notification.requestPermission();
+      setNotifPermission(result);
+      if (result === "granted") {
+        setStatusMsg("✅ Notificaciones activadas.");
+      } else if (result === "denied") {
+        setStatusMsg("⚠️ El navegador bloqueó las notificaciones. Usaremos sonido y vibración.");
+      }
+    } catch {
+      setStatusMsg("🔔 Avisos con sonido y vibración activados.");
+    }
   };
 
   const sendNotification = (title, body) => {
     setLastMessage(body);
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    playAlertSound();
+
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-      new Notification(title, { body });
+      try {
+        new Notification(title, { body });
+      } catch {
+        // En Android Chrome sin Service Worker, el aviso igual se ve en pantalla con sonido/vibración
+      }
     }
   };
+
 
   // 1. Disparador automático a las 22:30
   useEffect(() => {
@@ -75,6 +122,8 @@ export default function LoveAssistant({ now, nowMinutes }) {
           <button className="btn-soft" onClick={requestNotificationPermission}>
             🔔 Activar notificaciones
           </button>
+          {statusMsg && <p className="assistant-sub">{statusMsg}</p>}
+
         </div>
       )}
 
