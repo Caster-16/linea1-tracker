@@ -1,154 +1,446 @@
+:root {
+  --navy: #0f2537;
+  --bg-page: #f3f6fa;
+  --beige: #f5e9dc;
+  --beige-border: #d9c5b2;
+  --card-bg: #ffffff;
+  --border-soft: #dce3ec;
+  --text-dark: #132235;
+  --text-muted: #5a6b7c;
+
+  --blue-main: #2563eb;
+  --blue-soft: #dbeafe;
+  --green-main: #16a34a;
+  --green-soft: #dcfce7;
+  --amber-main: #f59e0b;
+  --red-main: #dc2626;
+}
+
 * {
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 body {
-  margin: 0;
-  background-color: #f4f6f8;
-  color: #1e293b;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
 }
 
-.app-container {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-.header {
+/* Navbar superior */
+.top-navbar {
+  background-color: var(--navy);
+  color: #ffffff;
+  padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #00843d; /* Verde Línea 1 */
-  color: white;
-  padding: 16px 20px;
-  border-radius: 12px;
-  margin-bottom: 16px;
 }
 
-.header h1 {
-  margin: 0;
-  font-size: 1.25rem;
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.clock {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: bold;
-  font-variant-numeric: tabular-nums;
+.metro-logo {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -1px;
 }
 
-.info-card {
-  background: white;
-  padding: 16px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  margin-bottom: 20px;
-}
-
-.info-card h2 {
-  margin: 0 0 12px 0;
-  font-size: 1.1rem;
-  color: #0f172a;
-}
-
-.arrivals {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.arrival-box {
-  padding: 10px;
-  border-radius: 8px;
+.brand-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  line-height: 1.05;
   font-size: 0.85rem;
 }
 
-.arrival-box.norte {
-  background: #ecfdf5;
-  border-left: 4px solid #059669;
+.nav-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
 }
 
-.arrival-box.sur {
-  background: #eff6ff;
-  border-left: 4px solid #2563eb;
+.line-name {
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
-.track-container {
-  background: white;
-  padding: 24px 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.track-line {
-  position: relative;
-  border-left: 4px solid #cbd5e1;
-  margin-left: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 1100px;
-}
-
-.station-row {
+.live-indicator {
   display: flex;
   align-items: center;
-  cursor: pointer;
-  position: relative;
-  left: -9px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  gap: 8px;
+  font-size: 0.9rem;
 }
 
-.station-row:hover {
-  background: #f1f5f9;
-}
-
-.station-row.selected {
-  font-weight: bold;
-  color: #00843d;
-}
-
-.station-dot {
-  width: 14px;
-  height: 14px;
-  background: white;
-  border: 3px solid #00843d;
+.live-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #22c55e;
   border-radius: 50%;
-  margin-right: 12px;
-  flex-shrink: 0;
+  box-shadow: 0 0 8px #22c55e;
 }
 
-.station-row.selected .station-dot {
-  background: #00843d;
-  transform: scale(1.2);
+/* Contenido principal */
+.content-wrapper {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
-.train-marker {
-  position: absolute;
-  width: 22px;
-  height: 22px;
+/* A. Encabezado estación */
+.station-pill {
+  background-color: var(--beige);
+  border: 1.5px solid var(--beige-border);
+  border-radius: 999px;
+  padding: 10px 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.station-pill h1 {
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+}
+
+.pill-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--navy);
+}
+
+/* B. Reloj */
+.clock-pill {
+  background-color: var(--beige);
+  border: 1.5px solid var(--beige-border);
+  border-radius: 999px;
+  padding: 6px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* G. Contadores */
+.counters-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.counter-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 310px;
+  box-shadow: 0 2px 8px rgba(15, 37, 55, 0.05);
+}
+
+.counter-icon-circle {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  color: white;
-  font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-50%);
-  transition: top 1s linear;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.train-marker.norte {
-  left: -38px;
-  background: #059669;
+.counter-icon-circle.blue {
+  background-color: var(--blue-soft);
+  color: var(--blue-main);
 }
 
-.train-marker.sur {
-  left: -13px;
-  background: #2563eb;
+.counter-icon-circle.green {
+  background-color: var(--green-soft);
+  color: var(--green-main);
+}
+
+.card-train-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.counter-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.counter-label strong {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.counter-sep {
+  width: 1px;
+  height: 32px;
+  background: var(--border-soft);
+  margin-left: auto;
+}
+
+.counter-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  min-width: 38px;
+  text-align: center;
+}
+
+.counter-value.blue { color: var(--blue-main); }
+.counter-value.green { color: var(--green-main); }
+
+/* Alerta dinámica de último tren */
+.last-train-alert {
+  background-color: #fef2f2;
+  border: 1.5px solid var(--red-main);
+  color: #991b1b;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
+}
+
+/* C y D. Tarjeta del diagrama ferroviario */
+.board-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 20px 16px;
+  box-shadow: 0 4px 14px rgba(15, 37, 55, 0.06);
+}
+
+.board-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 12px 24px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rail-diagram {
+  min-width: 1320px;
+  position: relative;
+}
+
+/* Nombres de las 26 estaciones */
+.stations-row {
+  position: relative;
+  height: 92px;
+  width: 100%;
+}
+
+.station-header-item {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.station-name-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-15%) rotate(-38deg);
+  transform-origin: bottom left;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.station-header-item.is-current .station-name-tag {
+  background-color: var(--blue-soft);
+  border: 1.5px solid var(--blue-main);
+  color: var(--blue-main);
+  font-weight: 800;
+}
+
+.station-guide-line {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 176px;
+  background-color: #cbd5e1;
+  pointer-events: none;
+}
+
+.station-header-item.is-current .station-guide-line {
+  width: 2.5px;
+  background-color: var(--blue-main);
+}
+
+/* Dos vías independientes */
+.track-row {
+  margin-top: 18px;
+  position: relative;
+}
+
+.track-direction-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.track-direction-badge.ves {
+  background-color: var(--blue-soft);
+  color: var(--blue-main);
+}
+
+.track-direction-badge.bay {
+  background-color: var(--green-soft);
+  color: var(--green-main);
+}
+
+.track-line-container {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.rail-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #94a3b8;
+}
+
+.station-node {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #64748b;
+  z-index: 2;
+}
+
+.station-node.current-node {
+  width: 16px;
+  height: 16px;
+  background: var(--blue-main);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--blue-main);
+  z-index: 3;
+}
+
+/* Trenes en movimiento */
+.train-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -82%);
+  z-index: 5;
+  transition: left 1s linear;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.side-train-svg {
+  width: 36px;
+  height: 16px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.train-marker.regular { color: var(--blue-main); }
+.train-marker.intermedio { color: var(--amber-main); }
+.train-marker.ultimo { color: var(--red-main); }
+
+.last-train-tag {
+  background-color: var(--red-main);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+/* Barra inferior */
+.bottom-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.legend-box,
+.info-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch.regular { background: var(--blue-main); }
+.swatch.intermedio { background: var(--amber-main); }
+.swatch.ultimo { background: var(--red-main); }
+
+.info-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .top-navbar {
+    padding: 10px 14px;
+  }
+  .counter-card {
+    width: 100%;
+    min-width: unset;
+  }
 }

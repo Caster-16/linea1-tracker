@@ -1,62 +1,60 @@
-export const STATIONS = [
-  "Villa El Salvador",   // 0
-  "Parque Industrial",   // 1
-  "Pumacahua",           // 2
-  "Villa María",         // 3
-  "María Auxiliadora",   // 4
-  "San Juan",            // 5
-  "Atocongo",            // 6
-  "Jorge Chávez",        // 7
-  "Ayacucho",            // 8
-  "Cabitos",             // 9
-  "Angamos",             // 10
-  "San Borja Sur",       // 11
-  "La Cultura",          // 12
-  "Nicolás Arriola",     // 13
-  "Gamarra",             // 14
-  "Miguel Grau",         // 15
-  "El Ángel",            // 16
-  "Presbítero Maestro",  // 17
-  "Caja de Agua",        // 18
-  "Pirámide del Sol",    // 19
-  "Los Jardines",        // 20
-  "Los Postes",          // 21
-  "San Carlos",          // 22
-  "San Martín",          // 23
-  "Santa Rosa",          // 24
-  "Bayóvar",             // 25
-];
-
+export const CURRENT_STATION_ID = "atocongo";
 export const TOTAL_TRIP_MINUTES = 54;
 
-// Tramos de 3 minutos (índice de la estación donde inicia el tramo hacia el Norte)
-// 5: San Juan <-> Atocongo
-// 12: La Cultura <-> Nicolás Arriola
-// 17: Presbítero Maestro <-> Caja de Agua
-const LONG_SEGMENTS = {
-  5: 3,
-  12: 3,
-  17: 3,
-};
+// Orden invertido: Bayóvar (izquierda, 0%) -> Villa El Salvador (derecha, 100%)
+const RAW_STATIONS = [
+  { id: "bayovar", name: "Bayóvar", shortName: "Bayóvar" },
+  { id: "santa-rosa", name: "Santa Rosa", shortName: "Santa Rosa" },
+  { id: "san-martin", name: "San Martín", shortName: "San Martín" },
+  { id: "san-carlos", name: "San Carlos", shortName: "San Carlos" },
+  { id: "los-postes", name: "Los Postes", shortName: "Los Postes" },
+  { id: "los-jardines", name: "Los Jardines", shortName: "Los Jardines" },
+  { id: "piramide", name: "Pirámide del Sol", shortName: "Pirámide" },
+  { id: "caja-de-agua", name: "Caja de Agua", shortName: "Caja de Agua" },
+  { id: "presbitero", name: "Presbítero Maestro", shortName: "Presbítero" },
+  { id: "el-angel", name: "El Ángel", shortName: "El Ángel" },
+  { id: "miguel-grau", name: "Miguel Grau", shortName: "M. Grau" },
+  { id: "gamarra", name: "Gamarra", shortName: "Gamarra" },
+  { id: "nicolas-arriola", name: "Nicolás Arriola", shortName: "N. Arriola" },
+  { id: "la-cultura", name: "La Cultura", shortName: "La Cultura" },
+  { id: "san-borja-sur", name: "San Borja Sur", shortName: "S. Borja Sur" },
+  { id: "angamos", name: "Angamos", shortName: "Angamos" },
+  { id: "cabitos", name: "Cabitos", shortName: "Cabitos" },
+  { id: "ayacucho", name: "Ayacucho", shortName: "Ayacucho" },
+  { id: "jorge-chavez", name: "Jorge Chávez", shortName: "J. Chávez" },
+  { id: "atocongo", name: "Atocongo", shortName: "Atocongo" },
+  { id: "san-juan", name: "San Juan", shortName: "San Juan" },
+  { id: "maria-auxiliadora", name: "María Auxiliadora", shortName: "M. Auxiliadora" },
+  { id: "villa-maria", name: "Villa María", shortName: "Villa María" },
+  { id: "pumacahua", name: "Pumacahua", shortName: "Pumacahua" },
+  { id: "parque-industrial", name: "Parque Industrial", shortName: "P. Industrial" },
+  { id: "ves", name: "Villa El Salvador", shortName: "V. El Salvador" },
+];
 
-const totalSegments = STATIONS.length - 1; // 25 tramos
-const longSegmentsCount = Object.keys(LONG_SEGMENTS).length;
-const longSegmentsTotalTime = Object.values(LONG_SEGMENTS).reduce((a, b) => a + b, 0);
-const defaultSegmentTime =
-  (TOTAL_TRIP_MINUTES - longSegmentsTotalTime) / (totalSegments - longSegmentsCount); // ~2.045 min
+// Tramos de 3 min en orden Bayóvar -> VES:
+// 7: Caja de Agua <-> Presbítero Maestro
+// 12: Nicolás Arriola <-> La Cultura
+// 19: Atocongo <-> San Juan
+const LONG_SEGMENTS = { 7: 3, 12: 3, 19: 3 };
+const totalSegments = RAW_STATIONS.length - 1;
+const longTotal = Object.values(LONG_SEGMENTS).reduce((a, b) => a + b, 0);
+const defaultSegment =
+  (TOTAL_TRIP_MINUTES - longTotal) / (totalSegments - Object.keys(LONG_SEGMENTS).length);
 
-// Tiempo de cada uno de los 25 tramos
-export const SEGMENT_MINUTES = Array.from({ length: totalSegments }, (_, i) =>
-  LONG_SEGMENTS[i] ?? defaultSegmentTime
-);
+let acc = 0;
+export const STATIONS = RAW_STATIONS.map((station, index) => {
+  if (index > 0) acc += LONG_SEGMENTS[index - 1] ?? defaultSegment;
+  return {
+    ...station,
+    index,
+    cumulativeMinutes: acc, // Tiempo acumulado desde Bayóvar (izquierda)
+    positionPercent: (acc / TOTAL_TRIP_MINUTES) * 100,
+    isCurrent: station.id === CURRENT_STATION_ID,
+  };
+});
 
-// Tiempo acumulado desde Villa El Salvador (índice 0) hasta cada estación
-export const CUMULATIVE_MINUTES = [0];
-for (let i = 0; i < totalSegments; i++) {
-  CUMULATIVE_MINUTES.push(CUMULATIVE_MINUTES[i] + SEGMENT_MINUTES[i]);
-}
+export const CURRENT_STATION = STATIONS.find((s) => s.isCurrent) || STATIONS[19];
 
-// 212 horarios exactos de salida (en espejo desde VES y BAY)
 export const DEPARTURE_TIMES = [
   "05:30:00", "05:40:00", "05:50:00", "06:00:00", "06:09:00", "06:18:00",
   "06:27:00", "06:36:00", "06:45:00", "06:54:00", "07:03:00", "07:10:30",
@@ -96,58 +94,65 @@ export const DEPARTURE_TIMES = [
   "21:53:10", "22:00:00",
 ];
 
-export function getDepartureMinutes() {
-  return DEPARTURE_TIMES.map((timeStr) => {
-    const [hours, minutes, seconds] = timeStr.split(":").map(Number);
-    return hours * 60 + minutes + seconds / 60;
-  });
-}
+export const DEPARTURE_MINUTES = DEPARTURE_TIMES.map((timeStr) => {
+  const [h, m, s] = timeStr.split(":").map(Number);
+  return h * 60 + m + s / 60;
+});
 
-// Tiempo exacto de viaje desde la terminal de salida hasta una estación
-export function getTravelTimeToStation(stationIndex, direction) {
-  if (direction === "norte") {
-    return CUMULATIVE_MINUTES[stationIndex];
-  }
-  return TOTAL_TRIP_MINUTES - CUMULATIVE_MINUTES[stationIndex];
-}
+export function getRailSystemState(nowMinutes) {
+  const activeTrains = [];
+  const lastIndex = DEPARTURE_MINUTES.length - 1;
 
-// Convierte minutos transcurridos en la posición exacta (0 a 25) respetando los tramos de 3 min
-function getPositionFromElapsed(elapsed, direction) {
-  const timeFromVES =
-    direction === "norte" ? elapsed : TOTAL_TRIP_MINUTES - elapsed;
+  const travelToCurrentFromBAY = CURRENT_STATION.cumulativeMinutes;
+  const travelToCurrentFromVES = TOTAL_TRIP_MINUTES - CURRENT_STATION.cumulativeMinutes;
 
-  if (timeFromVES <= 0) return 0;
-  if (timeFromVES >= TOTAL_TRIP_MINUTES) return totalSegments;
+  let isLastTrainActiveToVes = false;
+  let isLastTrainActiveToBayovar = false;
 
-  for (let i = 0; i < totalSegments; i++) {
-    const start = CUMULATIVE_MINUTES[i];
-    const end = CUMULATIVE_MINUTES[i + 1];
-    if (timeFromVES >= start && timeFromVES <= end) {
-      return i + (timeFromVES - start) / (end - start);
-    }
-  }
-  return totalSegments;
-}
-
-export function getActiveTrains(nowMinutes, departures) {
-  const trains = [];
-
-  departures.forEach((dep, idx) => {
+  DEPARTURE_MINUTES.forEach((dep, idx) => {
     const elapsed = nowMinutes - dep;
     if (elapsed >= 0 && elapsed <= TOTAL_TRIP_MINUTES) {
-      trains.push({
-        id: `N-${idx}`,
-        direction: "norte",
-        position: getPositionFromElapsed(elapsed, "norte"),
+      const isLastTrain = idx === lastIndex;
+      const category = isLastTrain ? "ultimo" : "regular";
+
+      if (isLastTrain) {
+        isLastTrainActiveToBayovar = true;
+        isLastTrainActiveToVes = true;
+      }
+
+      // Hacia Villa El Salvador: sale de Bayóvar (0% izq) -> llega a VES (100% der)
+      activeTrains.push({
+        id: `VES-${idx}`,
+        direction: "ves",
+        category,
+        isLastTrain,
+        positionPercent: (elapsed / TOTAL_TRIP_MINUTES) * 100,
       });
 
-      trains.push({
-        id: `S-${idx}`,
-        direction: "sur",
-        position: getPositionFromElapsed(elapsed, "sur"),
+      // Hacia Bayóvar: sale de VES (100% der) -> llega a Bayóvar (0% izq)
+      activeTrains.push({
+        id: `BAY-${idx}`,
+        direction: "bayovar",
+        category,
+        isLastTrain,
+        positionPercent: ((TOTAL_TRIP_MINUTES - elapsed) / TOTAL_TRIP_MINUTES) * 100,
       });
     }
   });
 
-  return trains;
+  const remainingToVes = DEPARTURE_MINUTES.filter(
+    (dep) => dep + travelToCurrentFromBAY > nowMinutes
+  ).length;
+
+  const remainingToBayovar = DEPARTURE_MINUTES.filter(
+    (dep) => dep + travelToCurrentFromVES > nowMinutes
+  ).length;
+
+  return {
+    activeTrains,
+    remainingToBayovar,
+    remainingToVes,
+    isLastTrainActiveToVes,
+    isLastTrainActiveToBayovar,
+  };
 }
