@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f6f8;
+  color: #1e293b;
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #00843d; /* Verde Línea 1 */
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.clock {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-card {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.info-card h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.arrivals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.arrival-box {
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.arrival-box.norte {
+  background: #ecfdf5;
+  border-left: 4px solid #059669;
+}
+
+.arrival-box.sur {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+}
+
+.track-container {
+  background: white;
+  padding: 24px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.track-line {
+  position: relative;
+  border-left: 4px solid #cbd5e1;
+  margin-left: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 1100px;
+}
+
+.station-row {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  left: -9px;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.station-row:hover {
+  background: #f1f5f9;
+}
+
+.station-row.selected {
+  font-weight: bold;
+  color: #00843d;
+}
+
+.station-dot {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 3px solid #00843d;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.station-row.selected .station-dot {
+  background: #00843d;
+  transform: scale(1.2);
+}
+
+.train-marker {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  transition: top 1s linear;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.train-marker.norte {
+  left: -38px;
+  background: #059669;
+}
+
+.train-marker.sur {
+  left: -13px;
+  background: #2563eb;
+}
