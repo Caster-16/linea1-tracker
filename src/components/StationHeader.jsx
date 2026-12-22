@@ -1,6 +1,6 @@
 import { FrontTrainIcon } from "./icons/TrainIcons";
 
-export default function StationHeader({ stationName, formattedTime }) {
+export default function StationHeader({ stationName, formattedTime , nextDeparture}) {
   return (
     <>
       <header className="station-pill">
@@ -12,6 +12,16 @@ export default function StationHeader({ stationName, formattedTime }) {
         {/*<span className="clock-icon"></span>*/}
         <span>{formattedTime}</span>
       </div>
+
+       {nextDeparture && (
+          <div className="next-departure-timer" role="status">
+            <span>
+              Próximo tren saldrá de V. Salvador : <strong>{nextDeparture.time}</strong>
+            </span>
+            <span className="timer-badge"> {nextDeparture.countdown}</span>
+          </div>
+        )}
+
     </>
   );
 }

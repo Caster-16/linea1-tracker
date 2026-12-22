@@ -547,3 +547,30 @@ button.station-name-tag:hover {
    background-color: rgba(0, 122, 61, 0.12);
   color: #007a3d;
 }
+
+
+.next-departure-timer {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background-color: #e8f5e9;
+  border: 1.5px solid #2e7d32;
+  color: #1b5e20;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.timer-badge {
+  font-family: monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background-color: #2e7d32;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
+}

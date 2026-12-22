@@ -35,7 +35,7 @@ const RAW_STATIONS = [
 // 7: Caja de Agua <-> Presbítero Maestro
 // 12: Nicolás Arriola <-> La Cultura
 // 19: Atocongo <-> San Juan
-const LONG_SEGMENTS = { 7: 3, 12: 3, 19: 3 };
+const LONG_SEGMENTS = { 7: 3, 12: 3, 19: 3, 22: 2 + 35 / 60 };
 const totalSegments = RAW_STATIONS.length - 1;
 const longTotal = Object.values(LONG_SEGMENTS).reduce((a, b) => a + b, 0);
 const defaultSegment =
@@ -164,12 +164,44 @@ export function getRailSystemState(nowMinutes, stationId = CURRENT_STATION_ID) {
     (dep) => dep + travelToCurrentFromVES > nowMinutes
   ).length;
 
+  // Próxima salida desde terminal (si ya pasó 22:00, apunta a 05:00 del día siguiente)
+  const nextDepIndex = DEPARTURE_MINUTES.findIndex((dep) => dep > nowMinutes);
+  let nextDepartureTime;
+  let diffMinutes;
+
+  if (nextDepIndex !== -1) {
+    nextDepartureTime = DEPARTURE_TIMES[nextDepIndex];
+    diffMinutes = DEPARTURE_MINUTES[nextDepIndex] - nowMinutes;
+  } else {
+    nextDepartureTime = DEPARTURE_TIMES[0]; // "05:00:00"
+    diffMinutes = 24 * 60 - nowMinutes + DEPARTURE_MINUTES[0];
+  }
+
+  const totalSeconds = Math.max(0, Math.ceil(diffMinutes * 60));
+  const hrs = Math.floor(totalSeconds / 3600);
+  const mins = Math.floor((totalSeconds % 3600) / 60);
+  const secs = totalSeconds % 60;
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const countdown =
+    hrs > 0
+      ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}`
+      : `${pad(mins)}:${pad(secs)}`;
+
+  const nextDeparture = {
+    time: nextDepartureTime,
+    countdown,
+  };
+
+
+
   return {
     activeTrains,
     remainingToBayovar,
     remainingToVes,
     isLastTrainActiveToVes,
     isLastTrainActiveToBayovar,
+    nextDeparture,
   };
 }
 

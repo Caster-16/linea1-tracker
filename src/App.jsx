@@ -27,6 +27,7 @@ function App() {
     remainingToVes,
     isLastTrainActiveToVes,
     isLastTrainActiveToBayovar,
+    nextDeparture,
   } = getRailSystemState(nowMinutes, selectedStationId);
 
   const trainsToBayovar = activeTrains.filter((t) => t.direction === "bayovar");
@@ -40,6 +41,7 @@ function App() {
         <StationHeader
           stationName={selectedStation.name}
           formattedTime={formattedTime}
+          nextDeparture={nextDeparture}
         />
 
         <LoveAssistant now={now} nowMinutes={nowMinutes} />
