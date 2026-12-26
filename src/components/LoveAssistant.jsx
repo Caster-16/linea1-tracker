@@ -129,13 +129,13 @@ export default function LoveAssistant({ now, nowMinutes }) {
   return (
     <div className="assistant-wrapper">
         {notifPermission !== "granted" && (
+        {/*
         <div className="assistant-toolbar">
           <button className="btn-soft" onClick={requestNotificationPermission}>
             🔔 Activar notificaciones
           </button>
           {statusMsg && <p className="assistant-sub">{statusMsg}</p>}
-
-        </div>
+        </div>*/}
       )}
 
 
